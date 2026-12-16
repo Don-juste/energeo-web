@@ -8,20 +8,14 @@ import { CodeQr } from "@/composants/CodeQr";
 import { JsonLd } from "@/composants/JsonLd";
 import { ABONNEMENTS, APP_PUBLIEE, CONTACT, formaterPrix, SLOGAN, urlAbsolue } from "@/lib/site";
 import { jsonLdAccueil } from "@/lib/seo";
-import { Clock3, Fuel, MapPin, MessageCircle, Route } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Check, Clock3, Fuel, MapPin, MessageCircle, Route } from "lucide-react";
 
 // Les trois gestes de l'app : une vraie suite, d'où les numéros.
 const ETAPES = [
   { titre: "Choisissez le produit", texte: "Essence, gasoil ou gaz." },
   { titre: "Voyez les stations qui en ont", texte: "La plus proche d'abord, avec l'heure de la dernière mise à jour." },
   { titre: "Allez-y", texte: "« Y aller » ouvre l'itinéraire dans Google Maps." },
-];
-
-// Les mêmes couleurs et les mêmes mots que dans l'app.
-const ETATS = [
-  { nom: "Disponible", texte: "La station a le produit. Vous pouvez y aller.", couleur: "bg-dispo", fond: "bg-dispo-fond text-dispo" },
-  { nom: "Bientôt épuisé", texte: "Il en reste peu. Partez vite, ou choisissez une autre station.", couleur: "bg-bientot", fond: "bg-bientot-fond text-bientot" },
-  { nom: "Épuisé", texte: "La station n'en a plus. Elle ne s'affiche pas dans vos résultats.", couleur: "bg-epuise", fond: "bg-epuise-fond text-epuise" },
 ];
 
 const ATOUTS = [
@@ -31,12 +25,24 @@ const ATOUTS = [
   { titre: "Votre position reste à vous", texte: "Elle sert seulement à trouver les stations proches. Elle n'est jamais enregistrée.", Icone: MapPin },
 ];
 
+// Ce que donne l'abonnement : uniquement ce que fait réellement l'app (voir les conditions d'utilisation).
+const INCLUS = [
+  "Les stations qui ont de l'essence, du gasoil ou du gaz",
+  "La plus proche en premier, avec l'heure de mise à jour",
+  "L'itinéraire vers la station en un geste",
+  "Paiement par Mobile Money",
+];
+
 const conteneur = "mx-auto w-full max-w-6xl px-5 md:px-12";
 const h2 = "titre-large text-[30px] leading-[1.08] text-encre md:text-[44px]";
 
 export default function Accueil() {
   const [mensuel, annuel] = ABONNEMENTS;
-  const economie = mensuel.prix * 12 - annuel.prix;
+  const economie = mensuel.prix * 12 - annuel.prix; // 12 × 500 − 5 000 = 1 000 FCFA
+  const FORMULES = [
+    { nom: "Mensuel", prix: mensuel.prix, duree: "pour 30 jours", precision: "Idéal pour essayer", avantageuse: false },
+    { nom: "Annuel", prix: annuel.prix, duree: "pour 365 jours", precision: `${formaterPrix(economie)} d'économie sur l'année`, avantageuse: true },
+  ];
 
   return (
     <>
@@ -87,32 +93,6 @@ export default function Accueil() {
           </div>
         </section>
 
-        {/* Les couleurs du stock : ce qu'on voit dans l'app, expliqué */}
-        <section className="bg-encre py-16 text-white md:py-24">
-          <div className={`${conteneur} grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16`}>
-            <div className="flex flex-col gap-4">
-              <h2 className="titre-large text-[30px] leading-[1.08] md:text-[44px]">Un coup d&apos;œil suffit</h2>
-              <p className="max-w-md text-lg leading-relaxed text-slate-300">
-                Chaque station affiche une couleur pour chaque produit, et l&apos;heure à laquelle elle l&apos;a mise à jour. Vérifiez cette heure avant de partir.
-              </p>
-            </div>
-            <ul className="flex flex-col gap-3">
-              {ETATS.map((e) => (
-                <li key={e.nom} className="flex flex-col gap-3 rounded-2xl bg-white p-5 text-encre sm:flex-row sm:items-center sm:gap-5">
-                  <span className={`inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full px-4 py-2 text-[17px] font-bold sm:w-48 ${e.fond}`}>
-                    <span aria-hidden="true" className="relative flex size-3">
-                      {e.nom === "Disponible" && <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:animate-none ${e.couleur}`} />}
-                      <span className={`relative inline-flex size-3 rounded-full ${e.couleur}`} />
-                    </span>
-                    {e.nom}
-                  </span>
-                  <span className="text-[17px] leading-relaxed text-gris">{e.texte}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* Pourquoi : une liste aérée, sans cartes */}
         <section className="py-16 md:py-24">
           <div className={`${conteneur} flex flex-col gap-10`}>
@@ -133,28 +113,54 @@ export default function Accueil() {
           </div>
         </section>
 
-        {/* Abonnement : l'offre à l'année mise en avant, avec l'économie calculée */}
+        {/* Abonnement : deux formules présentées de la même façon, l'annuelle signalée comme la plus avantageuse */}
         <section id="abonnement" className="bg-white py-16 md:py-24">
-          <div className={`${conteneur} grid items-center gap-10 xl:grid-cols-[0.9fr_1.1fr] xl:gap-16`}>
-            <div className="flex flex-col gap-4">
-              <h2 className={h2}>Un prix simple, sans surprise</h2>
-              <p className="max-w-md text-lg leading-relaxed text-gris">
-                Payé par Mobile Money dans l&apos;application. L&apos;abonnement ne se renouvelle pas tout seul : c&apos;est vous qui choisissez de le prolonger.
+          <div className={`${conteneur} flex flex-col items-center gap-10`}>
+            <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
+              <h2 className={h2}>Choisissez votre abonnement</h2>
+              <p className="text-lg leading-relaxed text-gris">
+                L&apos;abonnement vous donne accès à la recherche de stations, pour l&apos;essence, le gasoil et le gaz, partout au Bénin.
               </p>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2">
-              <li className="flex flex-col gap-2 rounded-2xl border-2 border-trait p-7">
-                <span className="text-lg font-bold text-gris">Au mois</span>
-                <span className="titre-large text-[34px] leading-none whitespace-nowrap [font-stretch:100%]">{formaterPrix(mensuel.prix)}</span>
-                <span className="text-gris">pour 30 jours</span>
-              </li>
-              <li className="flex flex-col gap-2 rounded-2xl border-2 border-encre bg-encre p-7 text-white">
-                <span className="text-lg font-bold text-slate-300">À l&apos;année</span>
-                <span className="titre-large text-[34px] leading-none whitespace-nowrap [font-stretch:100%]">{formaterPrix(annuel.prix)}</span>
-                <span className="text-slate-300">pour 365 jours</span>
-                <span className="mt-2 w-fit rounded-full bg-dispo-fond px-3 py-1 text-sm font-bold text-dispo">{formaterPrix(economie)} d&apos;économie</span>
-              </li>
+
+            <ul className="grid w-full max-w-4xl gap-6 md:grid-cols-2">
+              {FORMULES.map((f) => (
+                <li
+                  key={f.nom}
+                  className={`relative flex flex-col gap-6 rounded-3xl border bg-white p-7 md:p-8 ${f.avantageuse ? "border-2 border-bleu shadow-[0_20px_40px_-24px_rgb(0_82_255/0.55)]" : "border-trait"}`}
+                >
+                  {f.avantageuse && (
+                    <span className="absolute -top-3.5 left-7 rounded-full bg-bleu px-3.5 py-1 text-sm font-bold text-white">La plus avantageuse</span>
+                  )}
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="text-xl font-extrabold">{f.nom}</h3>
+                    <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <span className="titre-large text-[40px] leading-none whitespace-nowrap [font-stretch:100%]">{formaterPrix(f.prix)}</span>
+                      <span className="whitespace-nowrap text-gris">{f.duree}</span>
+                    </p>
+                    <p className={`text-[15px] font-semibold ${f.avantageuse ? "text-dispo" : "text-gris"}`}>{f.precision}</p>
+                  </div>
+                  <ul className="flex flex-col gap-3 border-t border-trait pt-6">
+                    {INCLUS.map((i) => (
+                      <li key={i} className="flex items-start gap-3 text-[16px] leading-snug">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-bleu-clair text-bleu">
+                          <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                        </span>
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/telecharger" className={`btn mt-auto min-h-12 gap-2 rounded-full text-base ${f.avantageuse ? "btn-primary" : "btn-outline border-encre text-encre hover:bg-encre hover:text-white"}`}>
+                    Choisir {f.nom.toLowerCase()}
+                    <ArrowRight className="icone-avance size-5" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
             </ul>
+
+            <p className="max-w-2xl text-center text-[15px] leading-relaxed text-gris">
+              Le prix affiché est le prix payé, frais compris. L&apos;abonnement ne se renouvelle pas tout seul : vous êtes libre de le prolonger.
+            </p>
           </div>
         </section>
 
