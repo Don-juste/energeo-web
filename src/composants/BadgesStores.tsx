@@ -16,11 +16,11 @@ export function BadgesStores({ centre = false }: { centre?: boolean }) {
         const image = <Image src={b.image} alt="" height={48} className="h-11 w-auto sm:h-12" />;
         const etiquette = `Télécharger ENERGEO sur ${b.nom}`;
         return b.lien ? (
-          <a key={b.nom} href={b.lien} target="_blank" rel="noopener noreferrer" aria-label={etiquette} className="block rounded-xl">
+          <a key={b.nom} href={b.lien} target="_blank" rel="noopener noreferrer" aria-label={etiquette} className="lien-store block">
             {image}
           </a>
         ) : (
-          <Link key={b.nom} href="/telecharger" aria-label={etiquette} className="block rounded-xl">
+          <Link key={b.nom} href="/telecharger" aria-label={etiquette} className="lien-store block">
             {image}
           </Link>
         );

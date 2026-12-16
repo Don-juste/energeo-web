@@ -2,42 +2,33 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import type { Lien } from "./Entete";
 
-// Menu du téléphone : il se ferme dès qu'on choisit un lien.
+// Menu du téléphone et de la tablette : il se ferme dès qu'on choisit un lien.
+// Le panneau est plus opaque que la barre : un flou ne marche pas dans un élément déjà flouté,
+// et le texte de la page, derrière, gênerait la lecture.
 export function MenuMobile({ navigation }: { navigation: Lien[] }) {
   const [ouvert, setOuvert] = useState(false);
+  const Icone = ouvert ? X : Menu;
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOuvert((o) => !o)}
         aria-expanded={ouvert}
         aria-controls="menu-mobile"
         aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-        className="btn btn-square btn-ghost size-11 border border-trait bg-white"
+        className="btn btn-square btn-ghost size-11 rounded-full border border-white/70 bg-white/60"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-          {ouvert ? (
-            <>
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </>
-          ) : (
-            <>
-              <path d="M4 7h16" />
-              <path d="M4 12h16" />
-              <path d="M4 17h16" />
-            </>
-          )}
-        </svg>
+        <Icone className="size-[22px]" aria-hidden="true" />
       </button>
       {ouvert && (
-        <nav id="menu-mobile" aria-label="Menu principal" className="absolute inset-x-0 top-full border-b border-trait bg-fond px-5 pb-4">
+        <nav id="menu-mobile" aria-label="Menu principal" className="verre absolute inset-x-0 top-full mt-2 rounded-3xl bg-white/95 px-5 py-2">
           <ul className="flex flex-col">
             {navigation.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={() => setOuvert(false)} className="flex min-h-12 items-center border-b border-trait text-lg font-semibold text-encre">
+              <li key={l.href} className="border-b border-encre/10 last:border-0">
+                <Link href={l.href} onClick={() => setOuvert(false)} className="flex min-h-12 items-center text-lg font-semibold text-encre hover:text-bleu">
                   {l.texte}
                 </Link>
               </li>

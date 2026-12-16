@@ -3,10 +3,12 @@ import localFont from "next/font/local";
 import { DESCRIPTION, NOM, SLOGAN, urlSite } from "@/lib/site";
 import "./globals.css";
 
-// Police Archivo incluse dans le projet : pas d'appel à Google Fonts, rien à télécharger ailleurs.
+// Police Archivo incluse dans le projet : pas d'appel à Google Fonts.
+// Version variable avec l'axe de largeur : les titres utilisent Archivo « étiré », comme les panneaux des stations.
 const archivo = localFont({
   src: "./polices/archivo-latin.woff2",
   weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   variable: "--font-archivo",
   display: "swap",
 });
@@ -23,7 +25,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#1e5bd8" };
+export const viewport: Viewport = { themeColor: "#0052ff" };
 
 export default function RacineLayout({ children }: { children: React.ReactNode }) {
   return (

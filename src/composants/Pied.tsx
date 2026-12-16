@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { ANNEE, CONTACT } from "@/lib/site";
 
-const lien = "inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:text-bleu-clair";
+const lien = "lien-nav inline-flex min-h-11 w-fit items-center gap-2.5 text-white hover:text-bleu-clair";
 
 export function Pied() {
   return (
@@ -16,9 +17,9 @@ export function Pied() {
         </div>
         <div className="flex flex-col">
           <h2 className="mb-1 font-bold">Contact</h2>
-          <a href={`mailto:${CONTACT.email}`} className={lien}>{CONTACT.email}</a>
-          <a href={CONTACT.telephoneLien} className={lien}>{CONTACT.telephoneAffiche}</a>
-          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className={lien}>WhatsApp</a>
+          <a href={`mailto:${CONTACT.email}`} className={lien}><Mail className="size-[18px]" aria-hidden="true" />{CONTACT.email}</a>
+          <a href={CONTACT.telephoneLien} className={lien}><Phone className="size-[18px]" aria-hidden="true" />{CONTACT.telephoneAffiche}</a>
+          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className={lien}><MessageCircle className="size-[18px]" aria-hidden="true" />WhatsApp</a>
         </div>
         <div className="flex flex-col">
           <h2 className="mb-1 font-bold">Informations</h2>

@@ -34,7 +34,7 @@ export default async function ImagePartage() {
             <span style={{ fontSize: 40, fontWeight: 800, letterSpacing: 1 }}>ENERGEO</span>
           </div>
           <div style={{ fontSize: 60, fontWeight: 800, lineHeight: 1.06, letterSpacing: -1 }}>{SLOGAN}</div>
-          <div style={{ fontSize: 28, color: "#3d4a5c" }}>Essence · Gasoil · Gaz — au Bénin</div>
+          <div style={{ fontSize: 28, color: "#3d4a5c" }}>Essence, gasoil et gaz, au Bénin</div>
         </div>
         <div style={{ display: "flex", width: 300, height: 630, paddingTop: 90 }}>
           <div style={{ display: "flex", width: 300, height: 633, border: "10px solid #0f1b2d", borderRadius: 40, background: "#0f1b2d", overflow: "hidden" }}>

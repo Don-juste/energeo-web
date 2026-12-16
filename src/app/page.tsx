@@ -6,150 +6,190 @@ import { BadgesStores } from "@/composants/BadgesStores";
 import { Faq } from "@/composants/Faq";
 import { CodeQr } from "@/composants/CodeQr";
 import { JsonLd } from "@/composants/JsonLd";
-import { ABONNEMENTS, APP_PUBLIEE, formaterPrix, SLOGAN, urlAbsolue } from "@/lib/site";
+import { ABONNEMENTS, APP_PUBLIEE, CONTACT, formaterPrix, SLOGAN, urlAbsolue } from "@/lib/site";
 import { jsonLdAccueil } from "@/lib/seo";
+import { Clock3, Fuel, MapPin, MessageCircle, Route } from "lucide-react";
 
+// Les trois gestes de l'app : une vraie suite, d'où les numéros.
 const ETAPES = [
-  { titre: "Choisissez le produit", texte: "essence, gasoil ou gaz.", icone: <><path d="M9 6h12" /><path d="M9 12h12" /><path d="M9 18h12" /><path d="M4 6h.01" /><path d="M4 12h.01" /><path d="M4 18h.01" /></> },
-  { titre: "Voyez les stations qui en ont", texte: "les plus proches en premier.", icone: <><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></> },
-  { titre: "Allez-y", texte: "l'itinéraire s'ouvre en un geste.", icone: <path d="M3 11 22 2l-9 19-2-8-8-2Z" /> },
+  { titre: "Choisissez le produit", texte: "Essence, gasoil ou gaz." },
+  { titre: "Voyez les stations qui en ont", texte: "La plus proche d'abord, avec l'heure de la dernière mise à jour." },
+  { titre: "Allez-y", texte: "« Y aller » ouvre l'itinéraire dans Google Maps." },
+];
+
+// Les mêmes couleurs et les mêmes mots que dans l'app.
+const ETATS = [
+  { nom: "Disponible", texte: "La station a le produit. Vous pouvez y aller.", couleur: "bg-dispo", fond: "bg-dispo-fond text-dispo" },
+  { nom: "Bientôt épuisé", texte: "Il en reste peu. Partez vite, ou choisissez une autre station.", couleur: "bg-bientot", fond: "bg-bientot-fond text-bientot" },
+  { nom: "Épuisé", texte: "La station n'en a plus. Elle ne s'affiche pas dans vos résultats.", couleur: "bg-epuise", fond: "bg-epuise-fond text-epuise" },
 ];
 
 const ATOUTS = [
-  { titre: "Fini les tours de stations pour rien", texte: "vous savez avant de partir." },
-  { titre: "Un stock tenu par les stations", texte: "chaque station met à jour ce qu'elle a, en un geste." },
-  { titre: "L'essence, le gasoil et le gaz", texte: "au même endroit." },
-  { titre: "Votre position reste à vous", texte: "elle sert à trouver les stations proches et n'est jamais enregistrée." },
+  { titre: "Fini les tours de stations pour rien", texte: "Vous savez avant de partir où il y a du carburant.", Icone: Route },
+  { titre: "Un stock tenu par les stations", texte: "Chaque station met à jour ce qu'elle a, en un geste, et vous voyez à quelle heure.", Icone: Clock3 },
+  { titre: "L'essence, le gasoil et le gaz", texte: "Les trois au même endroit, pour la voiture, la moto, le camion ou la cuisine.", Icone: Fuel },
+  { titre: "Votre position reste à vous", texte: "Elle sert seulement à trouver les stations proches. Elle n'est jamais enregistrée.", Icone: MapPin },
 ];
 
-function Surtitre({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm font-extrabold tracking-[0.08em] text-bleu uppercase">{children}</p>;
-}
-
-const h2 = "text-[28px] leading-tight font-extrabold tracking-tight text-encre md:text-4xl";
-const conteneur = "mx-auto max-w-6xl px-5 md:px-12";
+const conteneur = "mx-auto w-full max-w-6xl px-5 md:px-12";
+const h2 = "titre-large text-[30px] leading-[1.08] text-encre md:text-[44px]";
 
 export default function Accueil() {
+  const [mensuel, annuel] = ABONNEMENTS;
+  const economie = mensuel.prix * 12 - annuel.prix;
+
   return (
     <>
       <JsonLd donnees={jsonLdAccueil()} />
       <Entete />
       <main>
-        {/* Haut de page : la promesse et l'app en vrai */}
-        <section className="py-14 md:py-24">
-          <div className={`${conteneur} grid items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-14`}>
-            <div className="flex flex-col gap-5">
-              <h1 className="text-4xl leading-[1.08] font-extrabold tracking-tight md:text-6xl">{SLOGAN}</h1>
-              <p className="max-w-xl text-lg leading-relaxed text-gris">
+        {/* Haut de page : le bleu de l'app, plein écran. Les téléphones débordent sur la section suivante. */}
+        <section className="relative bg-bleu text-white">
+          <div className={`${conteneur} grid items-center gap-10 pt-32 md:grid-cols-[1.1fr_0.9fr] md:gap-8 md:pt-40`}>
+            <div className="flex flex-col gap-6 md:pb-24">
+              <h1 className="titre-large text-[40px] leading-[1.02] [font-stretch:108%] sm:text-[52px] sm:[font-stretch:118%] lg:text-[68px]">{SLOGAN}</h1>
+              <p className="max-w-[34rem] text-lg leading-relaxed text-blue-50 md:text-xl">
                 ENERGEO vous montre les stations-service autour de vous qui ont de l&apos;essence, du gasoil ou du gaz. Le stock est mis à jour par les stations elles-mêmes.
               </p>
+              <div className="flex flex-col gap-3">
+                <BadgesStores />
+                {!APP_PUBLIEE && <p className="text-[15px] font-semibold text-blue-100">Bientôt disponible sur Android et iPhone.</p>}
+              </div>
             </div>
-            <TelephonesDuo />
+            <div className="-mb-28 md:-mb-36">
+              <TelephonesDuo />
+            </div>
           </div>
         </section>
 
-        <section id="fonctionnement" className="border-y border-trait bg-white py-14 md:py-24">
-          <div className={`${conteneur} grid items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-14`}>
-            <div className="flex flex-col gap-7">
-              <div className="flex flex-col gap-2.5">
-                <Surtitre>Comment ça marche</Surtitre>
-                <h2 className={h2}>Trois gestes pour trouver du carburant</h2>
-              </div>
-              <ol className="flex flex-col gap-3.5">
+        {/* Comment ça marche : trois étapes et la vidéo */}
+        <section id="fonctionnement" className="pt-40 pb-16 md:pt-52 md:pb-24">
+          <div className={`${conteneur} grid items-start gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16`}>
+            <div className="flex flex-col gap-10">
+              <h2 className={h2}>Trois gestes pour trouver du carburant</h2>
+              <ol className="flex flex-col">
                 {ETAPES.map((e, i) => (
-                  <li key={e.titre} className="flex flex-col gap-3 rounded-box border border-trait bg-fond p-5">
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-12 place-items-center rounded-xl bg-bleu-clair text-bleu">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          {e.icone}
-                        </svg>
-                      </span>
-                      <span className="font-bold text-gris">Étape {i + 1}</span>
+                  <li key={e.titre} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-trait py-6 last:border-b md:grid-cols-[6rem_1fr]">
+                    <span aria-hidden="true" className="titre-large text-[56px] leading-none text-bleu md:text-[72px]">
+                      {i + 1}
+                    </span>
+                    <div className="flex flex-col gap-1.5 pt-1">
+                      <h3 className="text-xl font-extrabold md:text-2xl">{e.titre}</h3>
+                      <p className="text-[17px] leading-relaxed text-gris">{e.texte}</p>
                     </div>
-                    <p className="text-lg leading-snug">
-                      <strong>{e.titre}</strong> : {e.texte}
-                    </p>
                   </li>
                 ))}
               </ol>
             </div>
-            <VideoDemo />
+            <div className="md:pt-4">
+              <VideoDemo />
+            </div>
           </div>
         </section>
 
-        <section className="py-14 md:py-24">
-          <div className={`${conteneur} flex flex-col gap-8`}>
-            <div className="flex flex-col gap-2.5">
-              <Surtitre>Pourquoi ENERGEO</Surtitre>
-              <h2 className={h2}>Moins de route, moins d&apos;attente</h2>
+        {/* Les couleurs du stock : ce qu'on voit dans l'app, expliqué */}
+        <section className="bg-encre py-16 text-white md:py-24">
+          <div className={`${conteneur} grid gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-16`}>
+            <div className="flex flex-col gap-4">
+              <h2 className="titre-large text-[30px] leading-[1.08] md:text-[44px]">Un coup d&apos;œil suffit</h2>
+              <p className="max-w-md text-lg leading-relaxed text-slate-300">
+                Chaque station affiche une couleur pour chaque produit, et l&apos;heure à laquelle elle l&apos;a mise à jour. Vérifiez cette heure avant de partir.
+              </p>
             </div>
-            <ul className="grid gap-4 md:max-w-4xl md:grid-cols-2 md:gap-5">
-              {ATOUTS.map((a) => (
-                <li key={a.titre} className="flex items-start gap-3.5 rounded-box border border-trait bg-white p-5">
-                  <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-bleu text-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
+            <ul className="flex flex-col gap-3">
+              {ETATS.map((e) => (
+                <li key={e.nom} className="flex flex-col gap-3 rounded-2xl bg-white p-5 text-encre sm:flex-row sm:items-center sm:gap-5">
+                  <span className={`inline-flex w-fit shrink-0 items-center gap-2.5 rounded-full px-4 py-2 text-[17px] font-bold sm:w-48 ${e.fond}`}>
+                    <span aria-hidden="true" className="relative flex size-3">
+                      {e.nom === "Disponible" && <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:animate-none ${e.couleur}`} />}
+                      <span className={`relative inline-flex size-3 rounded-full ${e.couleur}`} />
+                    </span>
+                    {e.nom}
                   </span>
-                  <p className="text-[17px] leading-relaxed text-gris">
-                    <strong className="text-encre">{a.titre}</strong> : {a.texte}
-                  </p>
+                  <span className="text-[17px] leading-relaxed text-gris">{e.texte}</span>
                 </li>
               ))}
             </ul>
-            <BadgesStores />
           </div>
         </section>
 
-        <section id="abonnement" className="pb-14 md:pb-24">
-          <div className={conteneur}>
-            <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-[1.5rem] border border-trait bg-white px-4 py-10 text-center md:px-10">
-              <Surtitre>Abonnement</Surtitre>
-              <h2 className="sr-only">Prix de l&apos;abonnement</h2>
-              <ul className="grid w-full max-w-lg gap-4 sm:grid-cols-2">
-                {ABONNEMENTS.map((a) => (
-                  <li key={a.prix} className="flex flex-col gap-1 rounded-box border border-trait bg-fond px-4 py-6">
-                    <span className="text-4xl font-extrabold tracking-tight">{formaterPrix(a.prix)}</span>
-                    <span className="text-lg text-gris">{a.duree}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="max-w-md leading-relaxed text-gris">
-                Payé par Mobile Money dans l&apos;application. L&apos;abonnement ne se renouvelle pas tout seul : vous choisissez de le prolonger.
+        {/* Pourquoi : une liste aérée, sans cartes */}
+        <section className="py-16 md:py-24">
+          <div className={`${conteneur} flex flex-col gap-10`}>
+            <h2 className={`${h2} max-w-2xl`}>Moins de route, moins d&apos;attente</h2>
+            <ul className="grid gap-x-12 md:grid-cols-2">
+              {ATOUTS.map((a) => (
+                <li key={a.titre} className="flex gap-4 border-t border-trait py-6">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-bleu text-white">
+                    <a.Icone className="size-6" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-lg font-extrabold">{a.titre}</h3>
+                    <p className="leading-relaxed text-gris">{a.texte}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Abonnement : l'offre à l'année mise en avant, avec l'économie calculée */}
+        <section id="abonnement" className="bg-white py-16 md:py-24">
+          <div className={`${conteneur} grid items-center gap-10 xl:grid-cols-[0.9fr_1.1fr] xl:gap-16`}>
+            <div className="flex flex-col gap-4">
+              <h2 className={h2}>Un prix simple, sans surprise</h2>
+              <p className="max-w-md text-lg leading-relaxed text-gris">
+                Payé par Mobile Money dans l&apos;application. L&apos;abonnement ne se renouvelle pas tout seul : c&apos;est vous qui choisissez de le prolonger.
               </p>
-              <BadgesStores centre />
             </div>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              <li className="flex flex-col gap-2 rounded-2xl border-2 border-trait p-7">
+                <span className="text-lg font-bold text-gris">Au mois</span>
+                <span className="titre-large text-[34px] leading-none whitespace-nowrap [font-stretch:100%]">{formaterPrix(mensuel.prix)}</span>
+                <span className="text-gris">pour 30 jours</span>
+              </li>
+              <li className="flex flex-col gap-2 rounded-2xl border-2 border-encre bg-encre p-7 text-white">
+                <span className="text-lg font-bold text-slate-300">À l&apos;année</span>
+                <span className="titre-large text-[34px] leading-none whitespace-nowrap [font-stretch:100%]">{formaterPrix(annuel.prix)}</span>
+                <span className="text-slate-300">pour 365 jours</span>
+                <span className="mt-2 w-fit rounded-full bg-dispo-fond px-3 py-1 text-sm font-bold text-dispo">{formaterPrix(economie)} d&apos;économie</span>
+              </li>
+            </ul>
           </div>
         </section>
 
-        <section id="questions" className="pb-14 md:pb-24">
-          <div className={`${conteneur} flex max-w-3xl flex-col gap-7 md:mx-auto`}>
-            <div className="flex flex-col gap-2.5">
-              <Surtitre>Questions fréquentes</Surtitre>
-              <h2 className={h2}>Vos questions, nos réponses</h2>
+        {/* Questions : deux colonnes sur ordinateur, les réponses restent dans une largeur lisible */}
+        <section id="questions" className="py-16 md:py-24">
+          <div className={`${conteneur} grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16`}>
+            <div className="flex flex-col gap-4 md:sticky md:top-28 md:self-start">
+              <h2 className={h2}>Vos questions</h2>
+              <p className="text-lg leading-relaxed text-gris">Une autre question ? L&apos;équipe répond sur WhatsApp.</p>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-neutral min-h-12 w-fit gap-2.5 rounded-full px-6 text-base">
+                <MessageCircle className="size-5" aria-hidden="true" />
+                Écrire sur WhatsApp
+              </a>
             </div>
             <Faq />
           </div>
         </section>
 
-        <section id="telecharger" className="pb-16 md:pb-24">
-          <div className={conteneur}>
-            <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 rounded-[1.5rem] bg-bleu-clair px-5 py-12 md:flex-row md:justify-center md:gap-14">
-              <div className="flex flex-col items-center gap-6 text-center">
-                <h2 className={h2}>Téléchargez ENERGEO</h2>
-                <BadgesStores centre />
-                {!APP_PUBLIEE && <p className="font-semibold text-gris">Bientôt disponible sur Android et iPhone.</p>}
-              </div>
-              {/* Le QR code n'a de sens que sur ordinateur, et seulement quand l'app est publiée. */}
-              {APP_PUBLIEE && (
-                <div className="hidden flex-col items-center gap-2 md:flex">
-                  <div className="rounded-box border border-trait bg-white p-2">
-                    <CodeQr adresse={urlAbsolue("/telecharger")} />
-                  </div>
-                  <p className="text-sm text-gris">Scannez avec votre téléphone</p>
-                </div>
-              )}
+        {/* Téléchargement : le bleu du haut de page referme la page */}
+        <section id="telecharger" className="bg-bleu text-white">
+          <div className={`${conteneur} flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20`}>
+            <div className="flex flex-col gap-5">
+              <h2 className="titre-large text-[34px] leading-[1.05] md:text-[52px]">Téléchargez ENERGEO</h2>
+              <BadgesStores />
+              {!APP_PUBLIEE && <p className="font-semibold text-blue-100">Bientôt disponible sur Android et iPhone.</p>}
             </div>
+            {/* Le QR code n'a de sens que sur ordinateur, et seulement quand l'app est publiée. */}
+            {APP_PUBLIEE && (
+              <div className="hidden flex-col items-center gap-2 md:flex">
+                <div className="rounded-2xl bg-white p-3">
+                  <CodeQr adresse={urlAbsolue("/telecharger")} />
+                </div>
+                <p className="text-sm text-blue-100">Scannez avec votre téléphone</p>
+              </div>
+            )}
           </div>
         </section>
       </main>

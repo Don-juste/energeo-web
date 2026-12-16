@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Entete } from "@/composants/Entete";
 import { Pied } from "@/composants/Pied";
 import { BadgesStores } from "@/composants/BadgesStores";
@@ -18,7 +19,7 @@ export default function Telecharger() {
   return (
     <>
       <Entete />
-      <main className="mx-auto flex min-h-[60dvh] max-w-xl flex-col items-center justify-center gap-6 px-5 py-16 text-center">
+      <main className="mx-auto flex min-h-[60dvh] max-w-xl flex-col items-center justify-center gap-6 px-5 pt-32 pb-16 text-center">
         <h1 className="text-4xl font-extrabold tracking-tight">Télécharger ENERGEO</h1>
         {APP_PUBLIEE ? (
           <>
@@ -31,8 +32,9 @@ export default function Telecharger() {
             <p className="text-lg leading-relaxed text-gris">
               L&apos;application sera bientôt disponible sur Android et iPhone. Revenez sur cette page pour la télécharger.
             </p>
-            <Link href="/" className="btn btn-primary min-h-12">
+            <Link href="/" className="btn btn-primary min-h-12 gap-2 rounded-full px-6">
               Découvrir ENERGEO
+              <ArrowRight className="icone-avance size-5" aria-hidden="true" />
             </Link>
           </>
         )}

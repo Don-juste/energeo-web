@@ -6,7 +6,7 @@ export function PageLegale({ titre, miseAJour, intro, children }: { titre: strin
   return (
     <>
       <Entete />
-      <main className="mx-auto flex max-w-3xl flex-col gap-9 px-5 py-12 md:py-16">
+      <main className="mx-auto flex max-w-3xl flex-col gap-9 px-5 pt-32 pb-12 md:pt-36 md:pb-16">
         <header className="flex flex-col gap-3">
           <h1 className="text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">{titre}</h1>
           {intro && <p className="text-lg leading-relaxed text-gris">{intro}</p>}
