@@ -49,8 +49,9 @@
   --color-bleu: #0052ff;
   --color-bleu-fonce: #0041cc;
   --color-bleu-clair: #e5edff;
-  /* Fond des grands bandeaux : un bleu un peu moins dense (texte blanc à 4,9:1) */
-  --color-bande: #2563ff;
+  /* Fond des grands bandeaux : bleu profond de la charte, reposant pour les yeux.
+     Le bleu vif (#0052ff) reste pour ce qu'on clique. Texte blanc dessus : 11,6:1. */
+  --color-bande: #0b2f8f;
   /* Les trois états du stock, les mêmes que dans l'app */
   --color-dispo: #15803d;
   --color-dispo-fond: #dcfce7;
