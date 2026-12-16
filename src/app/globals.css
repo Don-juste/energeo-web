@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Thème ENERGEO, repris de la maquette. Contrastes vérifiés : texte ≥ 4,5:1 sur le fond. */
+@plugin "daisyui/theme" {
+  name: "energeo";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f3ef;
+  --color-base-300: #d6d3ca;
+  --color-base-content: #0f1b2d;
+  --color-primary: #1e5bd8;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e7eefc;
+  --color-secondary-content: #1747ae;
+  --color-accent: #1e5bd8;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0f1b2d;
+  --color-neutral-content: #ffffff;
+  --color-info: #1e5bd8;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #b45309;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.125rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  /* La variable vient de next/font dans layout.tsx */
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-encre: #0f1b2d;
+  --color-gris: #3d4a5c;
+  --color-trait: #d6d3ca;
+  --color-fond: #f4f3ef;
+  --color-bleu: #1e5bd8;
+  --color-bleu-fonce: #1747ae;
+  --color-bleu-clair: #e7eefc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* La section s'arrête SOUS l'en-tête fixe */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-bleu);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Le triangle par défaut des <details> remplacé par notre flèche */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
