@@ -1,22 +1,14 @@
 import { Entete } from "@/composants/Entete";
 import { Pied } from "@/composants/Pied";
 import { TelephonesDuo } from "@/composants/TelephonesDuo";
-import { VideoDemo } from "@/composants/VideoDemo";
+import { DemoEtapes } from "@/composants/DemoEtapes";
 import { BadgesStores } from "@/composants/BadgesStores";
 import { Faq } from "@/composants/Faq";
 import { CodeQr } from "@/composants/CodeQr";
 import { JsonLd } from "@/composants/JsonLd";
 import { ABONNEMENTS, APP_PUBLIEE, CONTACT, formaterPrix, SLOGAN, urlAbsolue } from "@/lib/site";
 import { jsonLdAccueil } from "@/lib/seo";
-import Link from "next/link";
-import { ArrowRight, Check, Clock3, Fuel, MapPin, MessageCircle, Route } from "lucide-react";
-
-// Les trois gestes de l'app : une vraie suite, d'où les numéros.
-const ETAPES = [
-  { titre: "Choisissez le produit", texte: "Essence, gasoil ou gaz." },
-  { titre: "Voyez les stations qui en ont", texte: "La plus proche d'abord, avec l'heure de la dernière mise à jour." },
-  { titre: "Allez-y", texte: "« Y aller » ouvre l'itinéraire dans Google Maps." },
-];
+import { Check, Clock3, Fuel, MapPin, MessageCircle, Route } from "lucide-react";
 
 const ATOUTS = [
   { titre: "Fini les tours de stations pour rien", texte: "Vous savez avant de partir où il y a du carburant.", Icone: Route },
@@ -50,16 +42,16 @@ export default function Accueil() {
       <Entete />
       <main>
         {/* Haut de page : le bleu de l'app, plein écran. Les téléphones débordent sur la section suivante. */}
-        <section className="relative bg-bleu text-white">
+        <section className="relative bg-bande text-white">
           <div className={`${conteneur} grid items-center gap-10 pt-32 md:grid-cols-[1.1fr_0.9fr] md:gap-8 md:pt-40`}>
             <div className="flex flex-col gap-6 md:pb-24">
               <h1 className="titre-large text-[40px] leading-[1.02] [font-stretch:108%] sm:text-[52px] sm:[font-stretch:118%] lg:text-[68px]">{SLOGAN}</h1>
-              <p className="max-w-[34rem] text-lg leading-relaxed text-blue-50 md:text-xl">
+              <p className="max-w-[34rem] text-lg leading-relaxed text-white md:text-xl">
                 ENERGEO vous montre les stations-service autour de vous qui ont de l&apos;essence, du gasoil ou du gaz. Le stock est mis à jour par les stations elles-mêmes.
               </p>
               <div className="flex flex-col gap-3">
                 <BadgesStores />
-                {!APP_PUBLIEE && <p className="text-[15px] font-semibold text-blue-100">Bientôt disponible sur Android et iPhone.</p>}
+                {!APP_PUBLIEE && <p className="text-[15px] font-semibold text-white/95">Bientôt disponible sur Android et iPhone.</p>}
               </div>
             </div>
             <div className="-mb-28 md:-mb-36">
@@ -68,33 +60,15 @@ export default function Accueil() {
           </div>
         </section>
 
-        {/* Comment ça marche : trois étapes et la vidéo */}
-        <section id="fonctionnement" className="pt-40 pb-16 md:pt-52 md:pb-24">
-          <div className={`${conteneur} grid items-start gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16`}>
-            <div className="flex flex-col gap-10">
-              <h2 className={h2}>Trois gestes pour trouver du carburant</h2>
-              <ol className="flex flex-col">
-                {ETAPES.map((e, i) => (
-                  <li key={e.titre} className="grid grid-cols-[4.5rem_1fr] gap-x-4 border-t border-trait py-6 last:border-b md:grid-cols-[6rem_1fr]">
-                    <span aria-hidden="true" className="titre-large text-[56px] leading-none text-bleu md:text-[72px]">
-                      {i + 1}
-                    </span>
-                    <div className="flex flex-col gap-1.5 pt-1">
-                      <h3 className="text-xl font-extrabold md:text-2xl">{e.titre}</h3>
-                      <p className="text-[17px] leading-relaxed text-gris">{e.texte}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="md:pt-4">
-              <VideoDemo />
-            </div>
+        {/* Comment ça marche : les étapes et la vidéo, reliées */}
+        <section id="fonctionnement" className="pt-36 pb-12 md:pt-48 md:pb-16">
+          <div className={conteneur}>
+            <DemoEtapes />
           </div>
         </section>
 
         {/* Pourquoi : une liste aérée, sans cartes */}
-        <section className="py-16 md:py-24">
+        <section className="pt-12 pb-16 md:pt-16 md:pb-24">
           <div className={`${conteneur} flex flex-col gap-10`}>
             <h2 className={`${h2} max-w-2xl`}>Moins de route, moins d&apos;attente</h2>
             <ul className="grid gap-x-12 md:grid-cols-2">
@@ -150,16 +124,12 @@ export default function Accueil() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/telecharger" className={`btn mt-auto min-h-12 gap-2 rounded-full text-base ${f.avantageuse ? "btn-primary" : "btn-outline border-encre text-encre hover:bg-encre hover:text-white"}`}>
-                    Choisir {f.nom.toLowerCase()}
-                    <ArrowRight className="icone-avance size-5" aria-hidden="true" />
-                  </Link>
                 </li>
               ))}
             </ul>
 
             <p className="max-w-2xl text-center text-[15px] leading-relaxed text-gris">
-              Le prix affiché est le prix payé, frais compris. L&apos;abonnement ne se renouvelle pas tout seul : vous êtes libre de le prolonger.
+              L&apos;abonnement se prend dans l&apos;application, par Mobile Money. Le prix affiché est le prix payé, frais compris, et l&apos;abonnement ne se renouvelle pas tout seul.
             </p>
           </div>
         </section>
@@ -180,12 +150,12 @@ export default function Accueil() {
         </section>
 
         {/* Téléchargement : le bleu du haut de page referme la page */}
-        <section id="telecharger" className="bg-bleu text-white">
+        <section id="telecharger" className="bg-bande text-white">
           <div className={`${conteneur} flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20`}>
             <div className="flex flex-col gap-5">
               <h2 className="titre-large text-[34px] leading-[1.05] md:text-[52px]">Téléchargez ENERGEO</h2>
               <BadgesStores />
-              {!APP_PUBLIEE && <p className="font-semibold text-blue-100">Bientôt disponible sur Android et iPhone.</p>}
+              {!APP_PUBLIEE && <p className="font-semibold text-white/95">Bientôt disponible sur Android et iPhone.</p>}
             </div>
             {/* Le QR code n'a de sens que sur ordinateur, et seulement quand l'app est publiée. */}
             {APP_PUBLIEE && (
@@ -193,7 +163,7 @@ export default function Accueil() {
                 <div className="rounded-2xl bg-white p-3">
                   <CodeQr adresse={urlAbsolue("/telecharger")} />
                 </div>
-                <p className="text-sm text-blue-100">Scannez avec votre téléphone</p>
+                <p className="text-sm text-white">Scannez avec votre téléphone</p>
               </div>
             )}
           </div>

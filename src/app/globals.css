@@ -49,6 +49,8 @@
   --color-bleu: #0052ff;
   --color-bleu-fonce: #0041cc;
   --color-bleu-clair: #e5edff;
+  /* Fond des grands bandeaux : un bleu un peu moins dense (texte blanc à 4,9:1) */
+  --color-bande: #2563ff;
   /* Les trois états du stock, les mêmes que dans l'app */
   --color-dispo: #15803d;
   --color-dispo-fond: #dcfce7;
